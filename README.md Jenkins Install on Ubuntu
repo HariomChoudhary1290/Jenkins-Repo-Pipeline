@@ -1,0 +1,35 @@
+Update the package list to get the latest versions.
+sudo apt update -y
+
+Jenkins requires Java to run.
+sudo apt install fontconfig openjdk-17-jre -y
+
+Verify Java installation:
+java -version
+
+Add the Jenkins GPG key to verify package authenticity.
+sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
+https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+
+Add Jenkins repository to the system.
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+https://pkg.jenkins.io/debian-stable binary/ | \
+sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+Update Package List Again
+sudo apt update -y
+
+Step 7: Install Jenkins
+sudo apt install jenkins -y
+
+Start Jenkins Service
+sudo systemctl start jenkins
+
+Enable Jenkins to start automatically on boot:
+sudo systemctl enable jenkins
+
+Check Jenkins status:
+sudo systemctl status jenkins
+
+Get Jenkins Initial Admin Password
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
