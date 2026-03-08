@@ -1,0 +1,40 @@
+Step 1: Update the package list
+sudo apt update -y
+
+Step 2: Install required dependencies (These packages allow apt to use repositories over HTTPS.)
+sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
+
+Step 3: Add Docker’s official GPG key (This key verifies the authenticity of Docker packages.)
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+Step 4: Add Docker repository (This allows the system to download Docker packages from the official Docker repository.)
+echo \
+"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | \
+sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+Step 5: Update package list again
+sudo apt update -y
+
+Step 6: Install Docker
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
+Step 7: Start Docker service
+sudo systemctl start docker
+
+Step 8: Enable Docker on boot
+sudo systemctl enable docker
+
+Step 9: Verify Docker installation
+docker --version
+
+Step 10: Test Docker with a sample container
+sudo docker run hello-world
+
+
+Docker will get Installed
+
+
+
