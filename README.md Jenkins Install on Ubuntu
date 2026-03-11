@@ -1,35 +1,30 @@
-Update the package list to get the latest versions.
-sudo apt update -y
+An Ubuntu 22.04 VM instance in GCP with root or sudo privileges.
+A firewall rule in GCP allowing ingress traffic on TCP port 8080 (Jenkins' default port) to your VM instance's external IP address.
+A minimum of 1 GB RAM (4 GB+ recommended).
+Jenkins requires Java 17 or newer to run correctly. 
 
-Jenkins requires Java to run.
-sudo apt install fontconfig openjdk-17-jre -y
+Installation Steps
 
-Verify Java installation:
+Step-1   
+sudo apt update && sudo apt upgrade -y
+
+sudo apt install openjdk-17-jdk -y
+
 java -version
 
-Add the Jenkins GPG key to verify package authenticity.
-sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
-https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
 
-Add Jenkins repository to the system.
 echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
-https://pkg.jenkins.io/debian-stable binary/ | \
-sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
 
-Update Package List Again
-sudo apt update -y
+sudo apt update
 
-Step 7: Install Jenkins
 sudo apt install jenkins -y
 
-Start Jenkins Service
-sudo systemctl start jenkins
-
-Enable Jenkins to start automatically on boot:
-sudo systemctl enable jenkins
-
-Check Jenkins status:
 sudo systemctl status jenkins
 
-Get Jenkins Initial Admin Password
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+Paste the Public IP and create enter :8080 Jenmins will be start.
